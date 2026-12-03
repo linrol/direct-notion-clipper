@@ -37,13 +37,12 @@ export const APP_CONFIG = {
      * Paste your DirectClip Creem product ID (e.g. "prod_xxx") before publishing.
      * Leave empty ("") while testing before creating the Creem product.
      */
-    EXPECTED_PRODUCT_ID: '',
+    EXPECTED_PRODUCT_ID: 'prod_17wnTflO8mzaFtF876CKot',
     /**
-     * Replace with your live Creem checkout link after creating the
-     * "$15 Lifetime Pro" product in https://www.creem.io/dashboard.
+     * Live Creem checkout link ($15 Lifetime Pro).
      */
-    CHECKOUT_URL: 'https://www.creem.io/payment/prod_directclip_pro_lifetime',
-    HOMEPAGE_URL: 'https://clip.linrol.eu.org',
+    CHECKOUT_URL: 'https://www.creem.io/product/prod_17wnTflO8mzaFtF876CKot',
+    HOMEPAGE_URL: 'https://linrol.github.io/direct-notion-clipper/',
     PRICE_LABEL: '$15 lifetime',
     /**
      * Clearly labeled local development / QA test key.

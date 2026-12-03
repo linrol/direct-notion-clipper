@@ -3,7 +3,7 @@
   "name": "DirectClip — Direct-Token Notion & Obsidian Web Clipper",
   "short_name": "DirectClip",
   "version": "1.0.0",
-  "description": "Clip clean articles, X/Twitter threads & web highlights directly to Notion API or Obsidian Markdown. Zero middleman server, zero login loops.",
+  "description": "Clip articles, X threads & web highlights directly to Notion API or Obsidian Markdown. Zero middleman servers or login loops.",
   "icons": {
     "16": "icons/icon16.png",
     "48": "icons/icon48.png",

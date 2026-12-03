@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DirectClip — Direct-Token Notion &amp; Obsidian Web Clipper</title>
+  <meta
+    name="description"
+    content="Clip clean articles, X/Twitter threads &amp; web highlights directly to the official Notion API or Obsidian Markdown. Zero middleman server, zero OAuth login loops, one-time pricing."
+  />
+  <meta name="author" content="linrol" />
+  <meta name="theme-color" content="#090a0f" />
+  <link rel="canonical" href="https://linrol.github.io/direct-notion-clipper/" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <link rel="apple-touch-icon" href="./icon.png" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://linrol.github.io/direct-notion-clipper/" />
+  <meta property="og:title" content="DirectClip — Direct-Token Notion &amp; Obsidian Web Clipper" />
+  <meta
+    property="og:description"
+    content="Zero middleman server. Zero login loops. Clip articles, web highlights &amp; X threads directly to Notion API or Obsidian Markdown."
+  />
+  <meta property="og:image" content="https://linrol.github.io/direct-notion-clipper/icon.png" />
+
+  <style>
+    :root {
+      --bg: #090a0f;
+      --bg-card: rgba(17, 20, 30, 0.78);
+      --border: rgba(148, 163, 184, 0.14);
+      --border-accent: rgba(16, 185, 129, 0.36);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --sky: #38bdf8;
+      --amber: #f59e0b;
+      --radius: 16px;
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(ellipse 75% 48% at 50% -10%, rgba(16, 185, 129, 0.18), transparent 65%),
+        radial-gradient(ellipse 55% 38% at 85% 15%, rgba(56, 189, 248, 0.11), transparent 60%);
+      color: var(--text);
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      width: 100%;
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(9, 10, 15, 0.8);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand img {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #059669, #10b981);
+      color: #03150e;
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(16, 185, 129, 0.42);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: rgba(148, 163, 184, 0.3);
+    }
+
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.86rem;
+      border-radius: 8px;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 80px 0 64px;
+      text-align: center;
+    }
+
+    .hero-icon-wrap {
+      display: inline-flex;
+      padding: 10px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.2), rgba(56, 189, 248, 0.08));
+      border: 1px solid var(--border-accent);
+      box-shadow: 0 18px 46px rgba(16, 185, 129, 0.18);
+      margin-bottom: 24px;
+    }
+
+    .hero-icon-wrap img {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      display: block;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: #a7f3d0;
+      font-size: 0.84rem;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+
+    .pill .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 8px var(--emerald-bright);
+    }
+
+    h1 {
+      font-size: clamp(2.15rem, 4.8vw, 3.55rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      max-width: 840px;
+      margin: 0 auto 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(135deg, #ffffff 20%, #6ee7b7 60%, #7dd3fc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-sub {
+      font-size: clamp(1.02rem, 1.8vw, 1.18rem);
+      color: var(--muted);
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    /* Direct flow strip */
+    .flow-bar {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 12px 18px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.83rem;
+      color: #d4d4d8;
+    }
+
+    .flow-node {
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+    }
+
+    .flow-node.accent {
+      background: rgba(16, 185, 129, 0.14);
+      border-color: var(--border-accent);
+      color: #a7f3d0;
+    }
+
+    .flow-arrow { color: var(--emerald-bright); font-weight: 700; }
+
+    /* Sections */
+    section { padding: 68px 0; }
+
+    .section-head {
+      text-align: center;
+      max-width: 650px;
+      margin: 0 auto 44px;
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-weight: 700;
+      color: var(--emerald-bright);
+      margin-bottom: 10px;
+    }
+
+    h2 {
+      font-size: clamp(1.65rem, 3.2vw, 2.35rem);
+      letter-spacing: -0.025em;
+      font-weight: 750;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Architecture Highlights */
+    .trust-box {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      background: linear-gradient(135deg, rgba(17, 24, 39, 0.85), rgba(6, 78, 59, 0.25));
+      border: 1px solid var(--border-accent);
+      border-radius: 20px;
+      padding: 28px;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-size: 1.12rem;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+
+    .trust-item span {
+      font-size: 0.87rem;
+      color: var(--muted);
+    }
+
+    /* Feature Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.26);
+      font-size: 1.25rem;
+      margin-bottom: 16px;
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+      line-height: 1.62;
+    }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .price-card {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-card.featured {
+      background: linear-gradient(180deg, rgba(6, 78, 59, 0.36), rgba(17, 20, 30, 0.94));
+      border-color: var(--border-accent);
+      box-shadow: 0 20px 50px rgba(16, 185, 129, 0.16);
+    }
+
+    .badge-top {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #a7f3d0;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .price-tier {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #a7f3d0;
+      margin-bottom: 8px;
+    }
+
+    .price-amount {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 4px;
+    }
+
+    .price-note {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 22px;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+
+    .feature-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.93rem;
+      color: #e4e4e7;
+    }
+
+    .check {
+      color: var(--emerald-bright);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Install */
+    .install-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      max-width: 880px;
+      margin: 0 auto;
+    }
+
+    .install-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .install-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .install-card p { font-size: 0.92rem; color: var(--muted); }
+
+    .code-inline {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #a7f3d0;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0 48px;
+      margin-top: 32px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    @media (max-width: 900px) {
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .trust-box { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+      .grid-3,
+      .pricing-grid,
+      .install-grid,
+      .trust-box {
+        grid-template-columns: 1fr;
+      }
+      .hero { padding: 56px 0 44px; }
+      section { padding: 48px 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">
+        <img src="./icon.png" alt="DirectClip icon" />
+        <span>DirectClip</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#install">Install</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="https://github.com/linrol/direct-notion-clipper" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <a class="btn btn-primary btn-sm" href="#install">Install Extension</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-icon-wrap">
+          <img src="./icon.png" alt="DirectClip Extension Icon" />
+        </div>
+        <div>
+          <span class="pill">
+            <span class="dot"></span>
+            Zero Middleman Server · Zero OAuth Login Loops · Manifest V3
+          </span>
+        </div>
+        <h1>
+          <span class="gradient-text">Direct-Token Web Clipper</span><br />
+          for Notion &amp; Obsidian
+        </h1>
+        <p class="hero-sub">
+          Clip clean articles, X/Twitter threads, and web highlights straight from your browser to
+          <span class="code-inline">https://api.notion.com/v1</span> using your own Notion Internal Integration Token —
+          or export local-first Obsidian Markdown. No third-party backend. No subscriptions.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#install">Add to Chrome / Edge</a>
+          <a class="btn btn-secondary" href="#pricing">Free vs $15 Lifetime Pro</a>
+          <a class="btn btn-secondary" href="https://github.com/linrol/direct-notion-clipper" target="_blank" rel="noopener">View on GitHub</a>
+        </div>
+        <div class="flow-bar" aria-label="Direct architecture flow">
+          <span class="flow-node">Your Browser + Token</span>
+          <span class="flow-arrow">→</span>
+          <span class="flow-node accent">api.notion.com/v1</span>
+          <span class="flow-arrow">or</span>
+          <span class="flow-node accent">Obsidian .md / URI</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <div class="trust-box">
+        <div class="trust-item">
+          <strong>Zero Middleman</strong>
+          <span>Token never leaves your browser's local storage</span>
+        </div>
+        <div class="trust-item">
+          <strong>Real DB Schemas</strong>
+          <span>Auto-discovers Notion properties &amp; field types</span>
+        </div>
+        <div class="trust-item">
+          <strong>20,000+ Word Safe</strong>
+          <span>2,000-char chunking &amp; 100-block auto-pagination</span>
+        </div>
+        <div class="trust-item">
+          <strong>$15 Lifetime Pro</strong>
+          <span>No $8/month clipper subscription fatigue</span>
+        </div>
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Built for Power Knowledge Workers</div>
+          <h2>Everything a real Notion &amp; Obsidian clipper should be</h2>
+          <p>Fast, transparent, local-first engineering — with zero OAuth logout surprises.</p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="card-icon">⚡</div>
+            <h3>Direct Notion API, Zero Login Loops</h3>
+            <p>
+              Paste your own official Notion Internal Integration Token (<span class="code-inline">ntn_...</span>) once.
+              Share only the exact databases you want — DirectClip talks directly to Notion's API with no middleman server.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🗂️</div>
+            <h3>Dynamic Database Schema Mapper</h3>
+            <p>
+              Automatically discovers shared Notion databases and reads every real property (Title, URL, Select, Multi-Select,
+              Date, Rich Text, Checkbox, Number) so you can save reusable templates.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🧱</div>
+            <h3>Long-Article-Safe Native Blocks</h3>
+            <p>
+              Mozilla Readability removes ads and navbars, converting articles into native Notion blocks — headings, code blocks,
+              quotes, lists, images &amp; bookmarks — with automatic 2,000-char chunking and 100-block batching.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">💎</div>
+            <h3>Obsidian Local Markdown Clipper</h3>
+            <p>
+              Generate clean <span class="code-inline">.md</span> notes with customizable YAML frontmatter and export via direct
+              download, <span class="code-inline">obsidian://new</span> URI launch, or one-click clipboard copy.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">✨</div>
+            <h3>Built-in Web Highlighter</h3>
+            <p>
+              Select any text on a webpage and click the subtle Shadow DOM “Highlight” pill (or right-click) in Amber, Violet,
+              or Emerald. Syncs cleanly into a dedicated “Highlights” callout section.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🐦</div>
+            <h3>X / Twitter Thread &amp; Multi-Tab Clip</h3>
+            <p>
+              Extract full multi-tweet threads and images on <span class="code-inline">x.com</span> without manual copy-paste,
+              and clip multiple open research tabs in a single batch.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Pay Once, Clip Forever</div>
+          <h2>Generous free tier. One-time $15 lifetime upgrade.</h2>
+          <p>Stop paying monthly rent just to save articles to your own Notion workspace or Obsidian vault.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <div class="price-tier">Free Forever</div>
+            <div class="price-amount">$0</div>
+            <div class="price-note">Zero account required · Direct-token clipping out of the box</div>
+            <ul class="feature-list">
+              <li><span class="check">✓</span>Direct-token Notion clipping (1 Database Template)</li>
+              <li><span class="check">✓</span>Obsidian .md download, obsidian://new URI &amp; copy</li>
+              <li><span class="check">✓</span>Mozilla Readability clean article extraction</li>
+              <li><span class="check">✓</span>Native Notion block conversion with long-article batching</li>
+              <li><span class="check">✓</span>On-page local web highlighting (Amber / Violet / Emerald)</li>
+              <li><span class="check">✓</span>Zero middleman servers &amp; zero telemetry</li>
+            </ul>
+            <a class="btn btn-secondary" href="#install">Get Started Free</a>
+          </div>
+
+          <div class="price-card featured">
+            <span class="badge-top">LIFETIME LICENSE</span>
+            <div class="price-tier">DirectClip Pro</div>
+            <div class="price-amount">$15</div>
+            <div class="price-note">One-time payment · Lifetime updates · No subscription</div>
+            <ul class="feature-list">
+              <li><span class="check">✓</span>Everything in Free Forever</li>
+              <li><span class="check">✓</span>Unlimited Notion Database Schema Templates</li>
+              <li><span class="check">✓</span>Automatic Web Highlights Sync to Notion &amp; Obsidian</li>
+              <li><span class="check">✓</span>Full X / Twitter Thread &amp; Image Clipper</li>
+              <li><span class="check">✓</span>Custom Obsidian YAML Frontmatter Templates ({{variables}})</li>
+              <li><span class="check">✓</span>Batch Multi-Tab Clip across open research tabs</li>
+            </ul>
+            <a class="btn btn-primary" href="#install">Install &amp; Unlock Pro Inside Extension</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="install">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-eyebrow">Get DirectClip v1.0.0</div>
+          <h2>Install on Chrome, Edge, Brave &amp; Arc</h2>
+          <p>60-second Notion Internal Integration Token setup — guided right inside the Options page.</p>
+        </div>
+
+        <div class="install-grid">
+          <div class="install-card">
+            <div>
+              <h3>Chrome Web Store &amp; Edge Add-ons</h3>
+              <p>
+                DirectClip v1.0.0 is packaged for Chrome Web Store and Microsoft Edge Add-ons. Store install badges will
+                go live immediately after review — or load from GitHub right now.
+              </p>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:10px;">
+              <a class="btn btn-primary btn-sm" href="https://github.com/linrol/direct-notion-clipper" target="_blank" rel="noopener">
+                GitHub Repository
+              </a>
+              <a class="btn btn-secondary btn-sm" href="./privacy.html">
+                Review Privacy Policy
+              </a>
+            </div>
+          </div>
+
+          <div class="install-card">
+            <div>
+              <h3>Build &amp; Load Locally (30 Seconds)</h3>
+              <p>
+                Clone the repo, run <span class="code-inline">npm install &amp;&amp; npm run build</span>, open
+                <span class="code-inline">chrome://extensions</span> (or <span class="code-inline">edge://extensions</span>),
+                enable Developer Mode, and load the <span class="code-inline">dist/</span> folder.
+              </p>
+            </div>
+            <div>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/linrol/direct-notion-clipper#readme" target="_blank" rel="noopener">
+                60-Second Token Setup Guide →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 DirectClip by linrol · Independent tool, not affiliated with Notion Labs or Obsidian.</div>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/linrol/direct-notion-clipper" target="_blank" rel="noopener">GitHub</a>
+        <a href="mailto:support@linrol.eu.org">support@linrol.eu.org</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

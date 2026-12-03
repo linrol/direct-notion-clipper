@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — DirectClip (Notion &amp; Obsidian Web Clipper)</title>
+  <meta
+    name="description"
+    content="Privacy Policy for DirectClip Chrome and Edge extension. Zero middleman server, local-only Notion Integration Token storage, and zero analytics."
+  />
+  <meta name="theme-color" content="#090a0f" />
+  <link rel="canonical" href="https://linrol.github.io/direct-notion-clipper/privacy.html" />
+  <link rel="icon" type="image/png" href="./icon.png" />
+  <style>
+    :root {
+      --bg: #090a0f;
+      --card: rgba(17, 20, 30, 0.82);
+      --border: rgba(148, 163, 184, 0.16);
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --emerald: #34d399;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse 80% 45% at 50% -10%, rgba(16, 185, 129, 0.16), transparent 65%);
+      color: var(--text);
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--emerald); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 10, 15, 0.86);
+      backdrop-filter: blur(12px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+    }
+
+    main { padding: 48px 0 72px; }
+
+    .policy-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 40px;
+    }
+
+    h1 {
+      font-size: clamp(1.8rem, 3.6vw, 2.3rem);
+      letter-spacing: -0.025em;
+      margin-bottom: 10px;
+    }
+
+    .meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .summary-box {
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin: 18px 0 28px;
+      color: #d1fae5;
+      font-size: 0.95rem;
+    }
+
+    h2 {
+      font-size: 1.22rem;
+      margin: 30px 0 10px;
+      color: #fff;
+    }
+
+    p {
+      color: #d4d4d8;
+      margin-bottom: 12px;
+      font-size: 0.96rem;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin: 10px 0 14px;
+      color: #d4d4d8;
+    }
+
+    li { margin-bottom: 8px; font-size: 0.95rem; }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.85rem;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: #a7f3d0;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      color: #f4f4f5;
+      font-weight: 600;
+      background: rgba(15, 23, 42, 0.65);
+    }
+
+    td { color: #d4d4d8; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0 40px;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .policy-card { padding: 24px 20px; }
+      th, td { padding: 9px 8px; font-size: 0.84rem; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="./">
+        <img src="./icon.png" alt="DirectClip icon" />
+        <span>DirectClip</span>
+      </a>
+      <a href="./">← Back to Home</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <article class="policy-card">
+      <h1>Privacy Policy for DirectClip</h1>
+      <div class="meta">
+        <span><strong>Effective Date:</strong> December 2026</span>
+        <span><strong>Extension:</strong> DirectClip — Direct-Token Notion &amp; Obsidian Web Clipper (v1.0.0)</span>
+        <span><strong>Contact:</strong> <a href="mailto:support@linrol.eu.org">support@linrol.eu.org</a></span>
+      </div>
+
+      <div class="summary-box">
+        <strong>TL;DR:</strong> DirectClip operates with a <strong>zero-middleman architecture</strong>.
+        Your Notion Internal Integration Token, clipped webpages, and web highlights stay strictly on your own device
+        and are sent only directly to Notion's official API (<code>https://api.notion.com/v1/*</code>) or exported locally
+        to Obsidian when you click Clip.
+      </div>
+
+      <h2>1. Zero-Middleman Architecture</h2>
+      <p>
+        DirectClip is built to run locally inside your browser without any central developer backend storing your
+        clipped content, browsing history, or Notion credentials. We never intercept, log, proxy, or store your Notion
+        Integration Token or workspace data.
+      </p>
+
+      <h2>2. Data Stored Locally on Your Device (<code>chrome.storage.local</code>)</h2>
+      <p>DirectClip stores the following data strictly on your own device via <code>chrome.storage.local</code>:</p>
+      <ul>
+        <li>Your Notion Internal Integration Token (<code>ntn_...</code> / <code>secret_...</code>) if you configure Notion clipping;</li>
+        <li>Your saved Notion database field-mapping templates and Obsidian export preferences;</li>
+        <li>Your local web highlights (page URL, highlighted snippet, color, and timestamp) and recent clip history;</li>
+        <li>Your optional DirectClip Pro license key and activation status.</li>
+      </ul>
+
+      <h2>3. Direct External Network Requests</h2>
+      <p>DirectClip communicates externally only with two endpoints, and only when explicitly initiated by you:</p>
+      <ul>
+        <li>
+          <strong>Official Notion API (<code>https://api.notion.com/*</code>):</strong> Contacted directly from your
+          browser's Manifest V3 service worker using your own token when you test your connection, discover shared
+          databases, or clip a page to Notion.
+        </li>
+        <li>
+          <strong>Optional Pro License Proxy (<code>https://mac-license.linrol.workers.dev/*</code>):</strong>
+          Contacted solely when you activate, validate, or deactivate an optional DirectClip Pro license key issued by
+          Creem (<code>creem.io</code>). Only the license key and an anonymous browser instance identifier are sent —
+          never your Notion token, highlights, or clipped pages.
+        </li>
+      </ul>
+
+      <h2>4. Browser Permissions Justification</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th>Purpose</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>storage</code></td>
+            <td>Persist your Notion token, database templates, Obsidian preferences, page highlights, and Pro status locally on your device.</td>
+          </tr>
+          <tr>
+            <td><code>activeTab</code>, <code>tabs</code>, <code>scripting</code></td>
+            <td>Extract clean article content (or X/Twitter threads) from the active tab or selected tabs during Batch Multi-Tab Clip when you trigger a clip.</td>
+          </tr>
+          <tr>
+            <td><code>contextMenus</code></td>
+            <td>Provide the “Highlight selection with DirectClip” right-click context menu action.</td>
+          </tr>
+          <tr>
+            <td><code>downloads</code></td>
+            <td>Save exported Obsidian Markdown (<code>.md</code>) files directly to your local filesystem.</td>
+          </tr>
+          <tr>
+            <td>Content scripts:<br /><code>http://*/*</code>, <code>https://*/*</code></td>
+            <td>Enable clean article extraction (Mozilla Readability) and the local on-page Shadow DOM web highlighter on any webpage you choose to clip or highlight.</td>
+          </tr>
+          <tr>
+            <td>Host permissions:<br /><code>https://api.notion.com/*</code><br /><code>https://mac-license.linrol.workers.dev/*</code></td>
+            <td>Send user-initiated clips directly to Notion's official API and verify optional Creem Pro license keys.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>5. Zero Analytics, Telemetry, or Data Sales</h2>
+      <p>
+        DirectClip contains <strong>zero</strong> analytics trackers, telemetry scripts, or third-party advertising SDKs.
+        We do not sell, rent, or transfer user data to third parties. DirectClip adheres strictly to the Chrome Web Store
+        User Data Policy, including the Limited Use requirements.
+      </p>
+
+      <h2>6. Data Control &amp; Deletion</h2>
+      <p>
+        You retain complete ownership and control over all local data. You can revoke your Notion Internal Integration
+        Token anytime in Notion settings, clear highlights or templates inside DirectClip Options, or uninstall the
+        extension to remove all locally stored data immediately.
+      </p>
+
+      <h2>7. Policy Changes &amp; Contact</h2>
+      <p>
+        Any updates to this Privacy Policy will be published on this page with an updated effective date. For questions
+        or privacy inquiries, contact <a href="mailto:support@linrol.eu.org">support@linrol.eu.org</a> or visit the
+        <a href="https://github.com/linrol/direct-notion-clipper" target="_blank" rel="noopener">GitHub repository</a>.
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 DirectClip by linrol</span>
+      <span><a href="./">Home</a> · <a href="https://github.com/linrol/direct-notion-clipper" target="_blank" rel="noopener">GitHub</a></span>
+    </div>
+  </footer>
+</body>
+</html>

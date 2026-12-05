@@ -4,8 +4,9 @@
 
 DirectClip is a lightweight Chrome Extension (Manifest V3) built for power users who want clean article clipping, X/Twitter thread capture, and web highlighting without handing OAuth access over to a third-party SaaS backend.
 
-- **Homepage (example):** `https://clip.linrol.eu.org`
-- **Privacy Policy (example):** `https://clip.linrol.eu.org/privacy`
+- **Chrome Web Store (Live!):** [Install DirectClip on Chrome Web Store](https://chromewebstore.google.com/detail/jeohohhcjpeabonfojebpmjfkhplnell)
+- **Homepage:** `https://linrol.github.io/direct-notion-clipper/`
+- **Privacy Policy:** `https://linrol.github.io/direct-notion-clipper/privacy.html`
 
 ---
 
